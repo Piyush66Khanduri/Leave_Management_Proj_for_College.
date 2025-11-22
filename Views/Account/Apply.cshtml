@@ -1,0 +1,98 @@
+﻿@model LeaveManage.Models.LeaveRequestModel
+@{
+    ViewData["Title"] = "Apply for Leave";
+    string today = DateTime.Now.ToString("yyyy-MM-dd");
+}
+
+
+
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card-form {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #2c3e50;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    .btn-primary {
+        background-color: #2980b9;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background-color: #1f6391;
+        }
+
+    .alert {
+        max-width: 700px;
+        margin: 20px auto;
+    }
+</style>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="card-form">
+    <h2>Apply for Leave</h2>
+
+    <form asp-action="Apply" method="post">
+        <div class="form-group mb-3">
+            <label asp-for="LeaveType"></label>
+            <select asp-for="LeaveType" class="form-control">
+                <option value="">-- Select Leave Type --</option>
+                <option value="CasualLeave">Casual Leave</option>
+                <option value="MedicalLeave">Medical Leave</option>
+                <option value="ParentalLeave">Parental Leave</option>
+            </select>
+            <span asp-validation-for="LeaveType" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="FromDate"></label>
+            <input asp-for="FromDate" class="form-control" type="date" min="@today" value="@today" />
+            <span asp-validation-for="FromDate" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="ToDate"></label>
+            <input asp-for="ToDate" class="form-control" type="date" min="@today" value="@today" />
+            <span asp-validation-for="ToDate" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label asp-for="Reason"></label>
+            <textarea asp-for="Reason" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Reason" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+    </form>
+</div>

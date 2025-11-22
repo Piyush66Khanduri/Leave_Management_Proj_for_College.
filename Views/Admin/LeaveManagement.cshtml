@@ -1,0 +1,161 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Leave Management";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+    body {
+        background: radial-gradient(circle at top left, #e0eafc, #cfdef3);
+        font-family: 'Segoe UI', sans-serif;
+        color: #333;
+        min-height: 100vh;
+        padding-bottom: 60px;
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        margin: 50px 0 30px;
+        color: #2c3e50;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.35);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 30px;
+        margin-bottom: 40px;
+    }
+
+    table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+    }
+
+    thead th {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #2c3e50;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    }
+
+    tbody td {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #333;
+        vertical-align: middle;
+    }
+
+    tbody tr:hover td {
+        background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .form-control {
+        background-color: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        padding: 6px 10px;
+    }
+
+    .btn-sm {
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        border-radius: 50rem;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        border: none;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        color: #fff;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: #fff;
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 60px;
+        font-size: 0.9rem;
+        color: #888;
+    }
+</style>
+
+<h2>Leave Management</h2>
+
+<div class="container">
+    <div class="glass-panel">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Leave Type</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Reason</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var leave in Model)
+                {
+                    <tr>
+                        <td>@leave.Name</td>
+                        <td>@leave.LeaveType</td>
+                        <td>
+                            <input type="date"
+                                   id="from-@leave.RequestId"
+                                   value="@leave.FromDate"
+                                   class="form-control"
+                                   min="@leave.FromDate"
+                                   max="@leave.ToDate" />
+                        </td>
+                        <td>
+                            <input type="date"
+                                   id="to-@leave.RequestId"
+                                   value="@leave.ToDate"
+                                   class="form-control"
+                                   min="@leave.FromDate"
+                                   max="@leave.ToDate" />
+                        </td>
+                        <td>@leave.Reason</td>
+                        <td>
+                            <form asp-action="ApproveLeave" method="post" style="display:inline;">
+                                <input type="hidden" name="requestId" value="@leave.RequestId" />
+                                <input type="hidden" name="fromDate" id="hiddenFrom-@leave.RequestId" />
+                                <input type="hidden" name="toDate" id="hiddenTo-@leave.RequestId" />
+                                <button type="submit" class="btn btn-success btn-sm me-2" onclick="setDates(@leave.RequestId)">Approve</button>
+                            </form>
+                            <form asp-action="DenyLeave" method="post" style="display:inline;">
+                                <input type="hidden" name="requestId" value="@leave.RequestId" />
+                                <button class="btn btn-danger btn-sm">Deny</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+  
+</div>
+
+<script>
+    function setDates(requestId) {
+        var fromInput = document.getElementById('from-' + requestId);
+        var toInput = document.getElementById('to-' + requestId);
+
+        document.getElementById('hiddenFrom-' + requestId).value = fromInput.value;
+        document.getElementById('hiddenTo-' + requestId).value = toInput.value;
+    }
+</script>

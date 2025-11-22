@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+@model LeaveManage.Models.RegisterModel
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        alert("@TempData["SuccessMessage"]");
+    </script>
+}
+<div class="d-flex justify-content-center align-items-center vh-100" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius: 20px;">
+        <h2 class="text-center mb-4" style="color:#6a11cb; font-weight:bold;">Create Account</h2>
+
+        <form method="post" action="/Account/Register">
+            <div class="form-group mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required />
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter your phone number" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" style="background: #6a11cb; border: none; border-radius: 30px; padding: 10px; font-size: 16px; font-weight:bold;">
+                Register
+            </button>
+        </form>
+    </div>
+</div>
+
